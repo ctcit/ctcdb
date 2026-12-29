@@ -38,7 +38,7 @@ class Member extends BaseController
         $this->currentUserLogin = session()->login;
         $this->currentUserName = session()->name;
 
-        helper(['url','form','date','pageload']);
+        helper(['url','form','date','pageload','utilities']);
     }
 
     public function index()
@@ -144,7 +144,6 @@ class Member extends BaseController
     // Function to allow club members to view the subscription payment form
     public function subsForm()
     {
-        helper('utilities');
         $year = getSubsYear();
         $query = $this->ctcModel->getMembershipPaymentStatus($year, $this->currentMemberID);
         if ($query->getNumRows() != 1) {
@@ -263,7 +262,6 @@ class Member extends BaseController
             list($old, $new) = $changeList[$key];
             $message .= "$key: $new (was $old)\n";
         }
-        helper('utilities');
         sendEmail('webmaster@ctc.org.nz', 'CTC website', 'dbadmin@ctc.org.nz', 'CTCDB: member update', $message);
     }
 

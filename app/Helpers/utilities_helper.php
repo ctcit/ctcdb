@@ -58,6 +58,23 @@ function sendEmail($from, $fromName, $to, $subject, $message, $cc=NULL)
     return $email->send();
 }
 
+// Only list a work number when the member has explicitly chosen it.
+function membershipListPhone($member)
+{
+    $preferred = $member->preferredPhoneEnum ?? '';
+    $mobile = trim($member->mobilePhone ?? '');
+    $home = trim($member->homePhone ?? '');
+    $work = trim($member->workPhone ?? '');
+
+    if ($preferred === 'Mobile' && $mobile !== '') {
+        return $mobile;
+    }
+    if ($preferred === 'Work' && $work !== '') {
+        return $work;
+    }
+    return $home !== '' ? $home : $mobile;
+}
+
 function getSubsYear()
 {
     $date = getdate();

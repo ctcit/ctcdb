@@ -102,11 +102,9 @@ echo "</thead><tbody>";
 foreach(array("bysurname", "byfirstname") as $order){
     $members = $order === "bysurname" ? $membersBySurname: $membersByFirstName;
     foreach ($members as $user) {
-        $phone = $user->homePhone;
+        $phone = esc(membershipListPhone($user));
         $mobTitle = $user->mobilePhone;
         if ($mobTitle === "") $mobTitle = "No mobile";
-        if (trim($phone) === "")
-            $phone = $user->mobilePhone;
         // Hide the firstname rows by default
         $defaultStyle = $order === "bysurname"? "": " style = \"display:none\"";
         print "<tr class=\"$order\" $defaultStyle>";

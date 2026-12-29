@@ -22,7 +22,7 @@ foreach ($members as $user) {
     print "<tr class=\"$rowClass\" style=\"font-size:10px\">";
     $name = $surnameFirst ? implode(', ', array($user->lastName, $user->firstName)): implode(' ', array($user->firstName, $user->lastName));
     $address = implode(', ', array($user->address1, $user->address2, $user->city, $user->postcode));
-    $phone = trim($user->homePhone) !== '' ? $user->homePhone: $user->mobilePhone;
+    $phone = esc(membershipListPhone($user));
     $email = trim($user->primaryEmail) != '' ? $user->primaryEmail: $user->secondaryEmail;
     print "<td class=\"col0\">$name</td><td class=\"col1\">$phone</td><td class=\"col2\">$address</td><td class=\"col3\">$email</td>";
     print "</tr>";
